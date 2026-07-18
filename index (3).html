@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Kumar — SOC Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F14;
+  --bg-alt:#0E1319;
+  --bg-panel:#131A22;
+  --bg-panel-2:#161F28;
+  --border:#212C37;
+  --border-soft:#19222B;
+  --text:#E9EFF4;
+  --text-muted:#93A2AF;
+  --text-dim:#57677A;
+  --accent:#4FD1C5;
+  --accent-2:#58A6FF;
+  --accent-soft:rgba(79,209,197,0.10);
+  --accent-line:rgba(79,209,197,0.35);
+  --font-display:'Space Grotesk', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+  --font-body:'Inter', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.65;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(11,15,20,0.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{max-width:1140px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--font-mono);font-size:15px;color:var(--text);letter-spacing:0.01em;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s ease;position:relative;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a::after{content:"";position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--accent);transition:width .2s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:5px;color:var(--text);width:38px;height:38px;font-size:18px;cursor:pointer;}
+
+@media (max-width:760px){
+  .nav-links{position:fixed;top:60px;left:0;right:0;background:var(--bg-alt);flex-direction:column;gap:0;border-bottom:1px solid var(--border-soft);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .nav-links.open{max-height:320px;}
+  .nav-links a{display:block;padding:16px 32px;border-top:1px solid var(--border-soft);}
+  .nav-toggle{display:block;}
+}
+
+/* ===== SECTION SHELL ===== */
+section{padding:110px 0;border-top:1px solid var(--border-soft);}
+.eyebrow{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);}
+h2.section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.6vw,38px);margin-bottom:14px;}
+.section-intro{color:var(--text-muted);max-width:600px;font-size:15.5px;margin-bottom:52px;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding-top:80px;border-top:none;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:-20%;right:-10%;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle, rgba(79,209,197,0.10), transparent 70%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center;width:100%;}
+.hero-tag{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);margin-bottom:22px;
+  display:inline-flex;gap:10px;align-items:center;border:1px solid var(--border);padding:7px 14px;border-radius:20px;}
+.hero-tag .sep{color:var(--border);}
+h1.hero-name{font-family:var(--font-display);font-weight:700;font-size:clamp(15px,2.2vw,19px);color:var(--text-muted);margin-bottom:10px;font-weight:500;}
+h1.hero-headline{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,5.6vw,58px);line-height:1.08;margin-bottom:20px;}
+.hero-role{font-family:var(--font-mono);font-size:clamp(15px,2vw,19px);color:var(--accent);margin-bottom:24px;min-height:26px;}
+.hero-role .cursor{display:inline-block;width:8px;height:18px;background:var(--accent);margin-left:2px;vertical-align:-3px;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hero-desc{color:var(--text-muted);font-size:15.5px;max-width:520px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{font-family:var(--font-mono);font-size:13.5px;padding:13px 24px;border-radius:6px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;transition:all .2s ease;font-weight:500;}
+.btn-primary{background:var(--accent);color:#04211E;font-weight:600;}
+.btn-primary:hover{background:#6fe0d5;transform:translateY(-1px);}
+.btn-secondary{border:1px solid var(--border);color:var(--text);}
+.btn-secondary:hover{border-color:var(--accent-line);color:var(--accent);}
+
+.hero-panel{
+  background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:30px;position:relative;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--accent);border-radius:10px 0 0 10px;}
+.hero-panel-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border-soft);}
+.hero-panel-row:last-child{border-bottom:none;}
+.hero-panel-label{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.hero-panel-val{font-family:var(--font-mono);font-size:13px;color:var(--text);}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#56D364;display:inline-block;margin-right:8px;box-shadow:0 0 0 0 rgba(86,211,100,0.6);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(86,211,100,.5);}70%{box-shadow:0 0 0 6px rgba(86,211,100,0);}100%{box-shadow:0 0 0 0 rgba(86,211,100,0);}}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+.about-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:32px;text-align:center;}
+.about-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:28px;color:#04211E;margin:0 auto 18px;}
+.about-card-name{font-family:var(--font-display);font-weight:600;font-size:18px;margin-bottom:6px;}
+.about-card-role{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);margin-bottom:22px;}
+.about-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.badge{font-family:var(--font-mono);font-size:11.5px;background:var(--bg-panel-2);border:1px solid var(--border-soft);padding:6px 11px;border-radius:20px;color:var(--text-muted);}
+
+.about-body h3{font-family:var(--font-display);font-size:20px;font-weight:600;margin-bottom:16px;}
+.about-body p{color:var(--text-muted);font-size:15px;margin-bottom:18px;}
+.about-body strong{color:var(--text);font-weight:600;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:28px;}
+.stat{background:var(--bg-panel);padding:20px 16px;}
+.stat .val{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent);}
+.stat .lbl{font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);margin-top:4px;text-transform:uppercase;letter-spacing:0.03em;}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.skill-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:26px;transition:border-color .2s ease, transform .2s ease;}
+.skill-card:hover{border-color:var(--accent-line);transform:translateY(-3px);}
+.skill-icon{font-size:26px;margin-bottom:14px;display:block;}
+.skill-card h4{font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:14px;}
+.tag-list{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{font-size:12px;color:var(--text-muted);background:var(--bg-panel-2);border:1px solid var(--border-soft);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);}
+
+/* ===== PROJECTS ===== */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;}
+.project-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:28px;display:flex;flex-direction:column;transition:border-color .2s ease, transform .2s ease;}
+.project-card:hover{border-color:var(--accent-line);transform:translateY(-3px);}
+.project-tag{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;}
+.project-card h4{font-family:var(--font-display);font-size:19px;font-weight:600;margin-bottom:12px;}
+.project-card p{color:var(--text-muted);font-size:14px;margin-bottom:18px;flex-grow:1;}
+.project-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.project-features li{font-size:13.5px;color:var(--text-muted);padding-left:16px;position:relative;}
+.project-features li::before{content:"›";position:absolute;left:0;color:var(--accent);font-family:var(--font-mono);}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px;}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.contact-methods{display:flex;flex-direction:column;gap:14px;}
+.contact-method{
+  display:flex;align-items:center;gap:16px;background:var(--bg-panel);border:1px solid var(--border);
+  border-radius:8px;padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .2s ease, transform .2s ease;
+}
+.contact-method:hover{border-color:var(--accent-line);transform:translateX(4px);}
+.contact-icon{width:38px;height:38px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-icon svg{width:18px;height:18px;color:var(--accent);}
+.contact-label{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px;}
+.contact-value{font-size:14.5px;color:var(--text);}
+
+.opportunity-panel{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:32px;position:relative;}
+.opportunity-panel::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--accent);border-radius:10px 0 0 10px;}
+.opportunity-panel h3{font-family:var(--font-display);font-size:19px;font-weight:600;margin-bottom:14px;}
+.opportunity-panel p{color:var(--text-muted);font-size:14.5px;margin-bottom:22px;}
+.opp-tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px;}
+.opp-tag{font-family:var(--font-mono);font-size:12px;padding:7px 13px;border-radius:20px;border:1px solid var(--accent-line);color:var(--accent);background:var(--accent-soft);}
+
+footer{padding:36px 0;border-top:1px solid var(--border-soft);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);}
+
+@media (max-width:900px){
+  .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+  .hero-panel{order:-1;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  section{padding:76px 0;}
+  .stat-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">nikhil<span>.dev</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">🎓 Final Year B.Tech CSE <span class="sep">•</span> Cyber Security</div>
+        <h1 class="hero-headline">Hi, I'm Nikhil Kumar</h1>
+        <div class="hero-role">SOC Analyst<span class="cursor"></span></div>
+        <p class="hero-desc">Triaging alerts, hunting IOCs, and closing the gap between signal and noise — across SIEM, network traffic, and endpoint telemetry.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">View My Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-panel-row">
+          <span class="hero-panel-label">Status</span>
+          <span class="hero-panel-val"><span class="status-dot"></span>Open to opportunities</span>
+        </div>
+        <div class="hero-panel-row">
+          <span class="hero-panel-label">Role target</span>
+          <span class="hero-panel-val">SOC Analyst (L1)</span>
+        </div>
+        <div class="hero-panel-row">
+          <span class="hero-panel-label">Shift availability</span>
+          <span class="hero-panel-val">Rotational — 24/7</span>
+        </div>
+        <div class="hero-panel-row">
+          <span class="hero-panel-label">Location</span>
+          <span class="hero-panel-val">Hyderabad, India</span>
+        </div>
+        <div class="hero-panel-row">
+          <span class="hero-panel-label">Core stack</span>
+          <span class="hero-panel-val">Splunk · Wireshark · Nessus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="eyebrow">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-avatar">NK</div>
+        <div class="about-card-name">Nikhil Kumar</div>
+        <div class="about-card-role">🎓 2026 Graduate · 🛡️ SOC Analyst</div>
+        <div class="about-badges">
+          <span class="badge">B.Tech CSE</span>
+          <span class="badge">Cyber Security</span>
+          <span class="badge">CGPA 7.01</span>
+        </div>
+      </div>
+      <div class="about-body">
+        <h3>Entry-Level Analyst Ready for the SOC Floor</h3>
+        <p>I'm <strong>Nikhil Kumar</strong>, a final-year B.Tech CSE (Cyber Security) student at St. Ann's College of Engineering &amp; Technology. Across two internships, I've worked hands-on with <strong>vulnerability assessment, network traffic analysis, log analysis, and alert triage</strong> in real client environments.</p>
+        <p>I use <strong>Splunk</strong> for log search and correlation, <strong>Wireshark</strong> for packet-level investigation, and <strong>Nessus/OpenVAS</strong> for vulnerability scanning — separating true positives from noise and documenting findings with CVE/CVSS scoring and MITRE ATT&amp;CK mapping.</p>
+        <p>Outside of internships, I've built my own home SOC lab, deployed detection rules, and shipped a machine-learning phishing detector as a Chrome extension. I'm actively seeking a <strong>SOC Analyst (L1)</strong> role — comfortable with rotational shifts — with a path toward threat hunting.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="val">2</div><div class="lbl">Internships</div></div>
+          <div class="stat"><div class="val">3</div><div class="lbl">SOC projects</div></div>
+          <div class="stat"><div class="val">4</div><div class="lbl">Certifications</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">What I Know</div>
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-intro">From SIEM correlation to packet-level forensics — here's my technical toolbox.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">📡</span>
+        <h4>SIEM &amp; Monitoring</h4>
+        <div class="tag-list">
+          <span class="tag">Splunk</span><span class="tag">Log correlation</span><span class="tag">Alert triage</span><span class="tag">Threat detection</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🕵️</span>
+        <h4>Incident Response &amp; Forensics</h4>
+        <div class="tag-list">
+          <span class="tag">IOC identification</span><span class="tag">TP/FP triage</span><span class="tag">Escalation &amp; containment</span><span class="tag">CVE/CVSS scoring</span><span class="tag">MITRE ATT&amp;CK</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🛠️</span>
+        <h4>Security Tools</h4>
+        <div class="tag-list">
+          <span class="tag">Nessus</span><span class="tag">OpenVAS</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Kali Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h4>Networking</h4>
+        <div class="tag-list">
+          <span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">HTTP/HTTPS</span><span class="tag">Firewalls</span><span class="tag">IDS/IPS</span><span class="tag">VPN</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🖥️</span>
+        <h4>Operating Systems</h4>
+        <div class="tag-list">
+          <span class="tag">Kali Linux</span><span class="tag">Ubuntu</span><span class="tag">Windows Server</span><span class="tag">CLI (Win/Linux)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">💻</span>
+        <h4>Scripting</h4>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">ML model dev</span><span class="tag">Automation-ready</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow">What I've Built</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-intro">Real detections and real systems — from a home SOC lab to a shipped ML phishing detector.</p>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-tag">Phishing / ML</div>
+        <h4>Phish Catcher</h4>
+        <p>Client-side phishing detection system shipped as a Chrome extension, with an offline-capable ML backend.</p>
+        <ul class="project-features">
+          <li>Real-time phishing detection before credential submission</li>
+          <li>Random Forest model trained on labeled phishing URLs</li>
+          <li>Probability-based threat scoring + obfuscated-link heuristics</li>
+          <li>Local API integration for offline, low-overhead detection</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">Chrome Extension</span><span class="tag">Local API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">SIEM / Blue Team</div>
+        <h4>Home SOC Lab with SIEM</h4>
+        <p>A self-built SOC lab centered on Splunk, correlating logs from Windows and Linux hosts with full endpoint telemetry.</p>
+        <ul class="project-features">
+          <li>Splunk deployed as centralized SIEM across hosts</li>
+          <li>Sysmon configured for process, network &amp; registry telemetry</li>
+          <li>Custom detections mapped to MITRE ATT&amp;CK, with written reports</li>
+          <li>Rules for failed-login-then-success and suspicious PowerShell</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Splunk</span><span class="tag">Sysmon</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Windows/Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">Detection Engineering</div>
+        <h4>Brute-Force Attack Detection</h4>
+        <p>End-to-end detection and investigation workflow for brute-force login attempts across mixed OS environments.</p>
+        <ul class="project-features">
+          <li>Monitored auth logs across Windows &amp; Linux for failure patterns</li>
+          <li>Investigated source IP, target account, and timeline per alert</li>
+          <li>Built a live Splunk dashboard + alert rule for brute-force activity</li>
+          <li>Analyzed Event ID 4625 spikes and SSH failed-then-success logins</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Splunk</span><span class="tag">Event ID 4625</span><span class="tag">SSH logs</span><span class="tag">Dashboards</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-intro">I'm actively looking for a SOC Analyst (L1) role — comfortable with rotational shifts. Let's talk triage.</p>
+    <div class="contact-grid">
+      <div class="contact-methods">
+        <a class="contact-method" href="tel:+917095026587">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .6 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.6a2 2 0 0 1 1.7 2Z"/></svg></div>
+          <div><div class="contact-label">Phone</div><div class="contact-value">+91 70950 26587</div></div>
+        </a>
+        <a class="contact-method" href="mailto:dasurivenkatanikhilkumar@outlook.in">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-value">dasurivenkatanikhilkumar@outlook.in</div></div>
+        </a>
+        <a class="contact-method" href="https://github.com/Nikhil070809" target="_blank" rel="noopener">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></div>
+          <div><div class="contact-label">GitHub</div><div class="contact-value">github.com/Nikhil070809</div></div>
+        </a>
+        <div class="contact-method" style="cursor:default;">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-label">Location</div><div class="contact-value">Hyderabad, India</div></div>
+        </div>
+      </div>
+
+      <div class="opportunity-panel">
+        <h3>Open to Opportunities</h3>
+        <p>I'm looking for entry-level roles in Security Operations, Incident Response, and Threat Detection. Open to internship-to-full-time paths as well.</p>
+        <div class="opp-tags">
+          <span class="opp-tag">SOC Analyst (L1)</span>
+          <span class="opp-tag">Incident Response</span>
+          <span class="opp-tag">Threat Detection</span>
+          <span class="opp-tag">Blue Team</span>
+        </div>
+        <a href="mailto:dasurivenkatanikhilkumar@outlook.in" class="btn btn-primary" style="width:100%;justify-content:center;">Send Me an Email →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Dasuri Venkata Nikhil Kumar · Hyderabad, India</span>
+      <span>Built for SOC Analyst (L1) roles</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
